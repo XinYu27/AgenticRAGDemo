@@ -1,0 +1,39 @@
+Introduction to Machine Learning and Artificial Intelligence
+
+Machine learning is a subset of artificial intelligence that enables systems to learn and improve from experience without being explicitly programmed. It focuses on developing computer programs that can access data and use it to learn for themselves.
+
+Types of Machine Learning
+
+Supervised learning is the most common type of machine learning. In supervised learning, the algorithm is trained on labeled data, meaning each training example is paired with an output label. Examples include image classification, spam detection, and price prediction.
+
+Unsupervised learning works with unlabeled data. The algorithm tries to learn the patterns and structure from the data without any guidance. Common techniques include clustering (K-means, DBSCAN) and dimensionality reduction (PCA, t-SNE).
+
+Reinforcement learning is a type of machine learning where an agent learns to behave in an environment by performing actions and seeing the results. The agent receives rewards for correct actions and penalties for incorrect ones.
+
+Deep Learning and Neural Networks
+
+Deep learning is a subset of machine learning that uses artificial neural networks with multiple layers (hence "deep") to progressively extract higher-level features from raw input. For example, in image processing, lower layers may identify edges, while higher layers may identify faces.
+
+A neural network consists of layers of interconnected nodes or neurons. The input layer receives the raw data. Hidden layers transform the data through weighted connections and activation functions. The output layer produces the final prediction.
+
+Backpropagation is the key algorithm for training neural networks. It calculates the gradient of the loss function with respect to the weights of the network, allowing the optimizer to update weights in the direction that minimizes loss.
+
+Retrieval Augmented Generation (RAG)
+
+RAG is an AI framework that retrieves relevant documents from an external knowledge base and uses them to ground the language model's response. This helps reduce hallucinations and keeps the model's answers factual and up-to-date.
+
+Traditional RAG pipeline: user query → embed query → vector similarity search → retrieve chunks → concatenate context → generate answer.
+
+Agentic RAG improves upon traditional RAG by adding decision-making capabilities. Instead of blindly retrieving and generating, the agent can rewrite queries for better retrieval, grade the relevance of retrieved chunks, decide to re-retrieve if results are insufficient, and decompose complex questions into sub-questions.
+
+Vector Databases
+
+Vector databases store embeddings — numerical representations of text, images, or other data. They enable efficient similarity search, which is the backbone of RAG systems. Popular vector databases include Chroma, FAISS, Pinecone, Weaviate, and Qdrant.
+
+Embeddings are created by embedding models such as OpenAI's text-embedding-3-small, sentence-transformers, or Cohere's embed models. Similar pieces of text will have embeddings that are close together in vector space, measured by cosine similarity or L2 distance.
+
+Evaluation of RAG Systems
+
+Evaluating RAG systems involves measuring retrieval quality (precision, recall, MRR) and generation quality (faithfulness, answer relevance, context precision). Frameworks like RAGAS provide automated evaluation pipelines for RAG systems.
+
+Common failure modes in RAG include: retrieving irrelevant chunks due to poor query-document alignment, missing relevant chunks due to chunking strategy issues, and generating hallucinated content that goes beyond the retrieved context.
